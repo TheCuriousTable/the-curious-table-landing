@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Curious Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D6;
+    --green: #2D3D2E;
+    --green-light: #4A6741;
+    --terracotta: #C4674A;
+    --rose-gold: #C49A7A;
+    --text: #2D3D2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    padding: 24px 48px;
+    display: flex;
+    justify-content: center;
+    background: var(--cream);
+    border-bottom: 1px solid rgba(45,61,46,0.1);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    color: var(--green);
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, rgba(45,61,46,0.82) 0%, rgba(45,61,46,0.55) 100%),
+                url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=1400&q=80') center/cover no-repeat;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 80px 64px;
+    max-width: 680px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose-gold);
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose-gold);
+  }
+  .hero-sub {
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 48px;
+    max-width: 480px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--terracotta);
+    color: #fff;
+    padding: 18px 36px;
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s ease;
+    letter-spacing: 0.02em;
+  }
+  .hero-cta:hover {
+    background: #B55A40;
+    transform: translateY(-2px);
+  }
+  .hero-cta svg { transition: transform 0.25s; }
+  .hero-cta:hover svg { transform: translateX(4px); }
+
+  /* CARD PREVIEW */
+  .card-float {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    animation: floatIn 1.2s ease 0.3s both;
+  }
+  .question-card {
+    width: 300px;
+    background: var(--cream);
+    border: 1.5px solid var(--rose-gold);
+    border-radius: 4px;
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.3);
+  }
+  .card-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 24px;
+    opacity: 0.7;
+  }
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose-gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .card-question {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--green);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .card-prompts {
+    border-top: 1px solid rgba(196,154,122,0.3);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .card-prompt {
+    font-size: 12px;
+    color: var(--green-light);
+    line-height: 1.5;
+  }
+
+  /* SECTION: WHAT IT IS */
+  .what {
+    padding: 120px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rose-gold);
+    margin-bottom: 20px;
+  }
+  .what h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    color: var(--green);
+    margin-bottom: 28px;
+  }
+  .what p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #4A5A4B;
+    margin-bottom: 20px;
+  }
+  .not-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .not-item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 15px;
+  }
+  .not-item .cross { color: #C49A7A; font-size: 18px; }
+  .not-item .check { color: var(--green); font-size: 18px; font-weight: 700; }
+  .not-item span { color: #4A5A4B; line-height: 1.5; }
+
+  /* ILLUSTRATION BLOCK */
+  .illustration-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .circles-illustration {
+    width: 320px;
+    height: 320px;
+    opacity: 0.9;
+  }
+
+  /* HOW */
+  .how {
+    background: var(--green);
+    padding: 100px 64px;
+    text-align: center;
+  }
+  .how .section-eyebrow { color: var(--rose-gold); }
+  .how h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    color: #fff;
+    margin-bottom: 64px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--rose-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--rose-gold);
+  }
+  .step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: #fff;
+    font-weight: 400;
+  }
+  .step p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* SIGNUP */
+  .signup {
+    padding: 120px 64px;
+    background: var(--cream-dark);
+    text-align: center;
+  }
+  .signup .section-eyebrow { color: var(--rose-gold); }
+  .signup h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    color: var(--green);
+    margin-bottom: 16px;
+  }
+  .signup-sub {
+    font-size: 17px;
+    color: #4A5A4B;
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+  .signup-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+    margin: 0 auto 16px;
+    box-shadow: 0 8px 32px rgba(45,61,46,0.12);
+  }
+  .signup-form input {
+    flex: 1;
+    padding: 18px 24px;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    border: 1.5px solid rgba(45,61,46,0.15);
+    border-right: none;
+    background: #fff;
+    color: var(--green);
+    outline: none;
+  }
+  .signup-form input::placeholder { color: #9AA89B; }
+  .signup-form button {
+    padding: 18px 28px;
+    background: var(--terracotta);
+    color: #fff;
+    border: none;
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .signup-form button:hover { background: #B55A40; }
+  .signup-note {
+    font-size: 13px;
+    color: #8A9A8B;
+    font-style: italic;
+  }
+
+  /* TALLY EMBED FALLBACK */
+  .tally-section {
+    padding: 0 64px 80px;
+    text-align: center;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 64px;
+    border-top: 1px solid rgba(45,61,46,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--green);
+  }
+  .footer-note {
+    font-size: 13px;
+    color: #8A9A8B;
+    font-style: italic;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(-40%) rotate(3deg); }
+    to { opacity: 1; transform: translateY(-50%) rotate(-1deg); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .card-float { display: none; }
+    .hero-content { padding: 60px 32px; }
+    .what { grid-template-columns: 1fr; padding: 80px 32px; gap: 48px; }
+    .steps { grid-template-columns: 1fr; gap: 40px; }
+    .how { padding: 80px 32px; }
+    .signup { padding: 80px 32px; }
+    .signup-form { flex-direction: column; }
+    .signup-form input { border-right: 1.5px solid rgba(45,61,46,0.15); border-bottom: none; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px; }
+    nav { padding: 20px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo">The Curious Table</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">A daily ritual for families</p>
+    <h1>Better conversations<br>start with <em>better questions</em></h1>
+    <p class="hero-sub">One thoughtful dinner question delivered to your inbox every evening. Designed to help parents and kids connect — no screens, no prep, no pressure.</p>
+    <a href="#signup" class="hero-cta">
+      Join the founding families
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <!-- Floating card -->
+  <div class="card-float">
+    <div class="question-card">
+      <svg class="card-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="20" r="16" stroke="#C49A7A" stroke-width="1.5"/>
+        <path d="M34 20 C34 11 46 11 46 20 C46 27 40 28 40 33" stroke="#2D3D2E" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="25" cy="55" r="14" stroke="#C49A7A" stroke-width="1.5"/>
+        <path d="M20 55 L30 55 M25 50 L25 60" stroke="#2D3D2E" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="55" cy="55" r="14" stroke="#C49A7A" stroke-width="1.5"/>
+        <path d="M50 52 C50 46 60 46 60 52 C60 56 55 57 55 60" stroke="#2D3D2E" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="card-tag">Tonight's question</span>
+      <p class="card-question">"Why does the Moon seem to follow us when we walk?"</p>
+      <div class="card-prompts">
+        <p class="card-prompt">Have you ever felt like it was following you?</p>
+        <p class="card-prompt">If something is very far away, does it seem to move a lot... or barely at all?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IT IS -->
+<section class="what">
+  <div>
+    <p class="section-eyebrow">What it is</p>
+    <h2>One question. Every evening. No fluff.</h2>
+    <p>The Curious Table delivers a single, thoughtfully crafted conversation starter to your inbox each day. No marketing emails. No overwhelming lists. Just one meaningful question to help you connect with your children over dinner.</p>
+    <p>Because the best conversations don't happen by accident. They happen when we create space for curiosity.</p>
+    <div class="not-list">
+      <div class="not-item"><span class="cross">—</span><span>Not a game or quiz</span></div>
+      <div class="not-item"><span class="cross">—</span><span>Not educational content</span></div>
+      <div class="not-item"><span class="cross">—</span><span>Not one more thing to manage</span></div>
+      <div class="not-item"><span class="check">✦</span><span>A ritual. A pause. A real conversation.</span></div>
+    </div>
+  </div>
+  <div class="illustration-block">
+    <svg class="circles-illustration" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Three overlapping circles -->
+      <circle cx="160" cy="110" r="90" stroke="#C49A7A" stroke-width="1.5" fill="rgba(196,154,122,0.05)"/>
+      <circle cx="110" cy="210" r="90" stroke="#C49A7A" stroke-width="1.5" fill="rgba(196,154,122,0.05)"/>
+      <circle cx="210" cy="210" r="90" stroke="#C49A7A" stroke-width="1.5" fill="rgba(196,154,122,0.05)"/>
+      <!-- Saturn top -->
+      <ellipse cx="160" cy="75" rx="18" ry="10" stroke="#2D3D2E" stroke-width="1.2" fill="none"/>
+      <line x1="138" y1="75" x2="182" y2="75" stroke="#2D3D2E" stroke-width="1.2"/>
+      <circle cx="160" cy="75" r="6" stroke="#2D3D2E" stroke-width="1.2" fill="none"/>
+      <circle cx="149" cy="66" r="1.5" fill="#C49A7A"/>
+      <circle cx="170" cy="68" r="1" fill="#C49A7A"/>
+      <!-- Plant left -->
+      <path d="M105 235 C100 220 90 215 82 218" stroke="#2D3D2E" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M105 235 C108 218 120 212 125 215" stroke="#2D3D2E" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M105 245 C100 228 88 225 80 230" stroke="#2D3D2E" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <line x1="105" y1="215" x2="105" y2="255" stroke="#2D3D2E" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Dino right -->
+      <path d="M205 245 C210 230 225 228 228 232 C231 236 225 240 220 238 C226 242 230 250 226 255 C220 255 215 250 213 255 L205 255 Z" stroke="#2D3D2E" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+      <circle cx="230" cy="230" r="1.5" fill="#2D3D2E"/>
+      <!-- Vitruvian center -->
+      <circle cx="160" cy="183" r="5" stroke="#C49A7A" stroke-width="1.2" fill="none"/>
+      <line x1="160" y1="188" x2="160" y2="205" stroke="#C49A7A" stroke-width="1.2"/>
+      <line x1="152" y1="194" x2="168" y2="194" stroke="#C49A7A" stroke-width="1.2"/>
+      <line x1="160" y1="205" x2="154" y2="215" stroke="#C49A7A" stroke-width="1.2"/>
+      <line x1="160" y1="205" x2="166" y2="215" stroke="#C49A7A" stroke-width="1.2"/>
+    </svg>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <p class="section-eyebrow">How it works</p>
+  <h2>Simple by design</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Sign up</h3>
+      <p>Join as a founding family. Free to start, no credit card needed.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Receive</h3>
+      <p>Every evening, one question arrives in your inbox. That's it.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Connect</h3>
+      <p>Read it at the table. Let the conversation unfold naturally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section class="signup" id="signup">
+  <p class="section-eyebrow">Join us</p>
+  <h2>Start tonight</h2>
+  <p class="signup-sub">Join families making dinner time more meaningful,<br>one question at a time. Free for founding families.</p>
+
+  <!-- Tally embed -->
+  <div style="max-width:560px; margin: 0 auto;">
+    <iframe data-tally-src="https://tally.so/embed/ja7PZR?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="auto" frameborder="0" marginheight="0" marginwidth="0" title="The Curious Table"></iframe>
+    <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+  </div>
+
+  <p class="signup-note">No spam, ever. Unsubscribe anytime.</p>
+</section>
+
+<footer>
+  <span class="footer-logo">The Curious Table</span>
+  <span class="footer-note">A daily dinner ritual for curious families</span>
+</footer>
+
+</body>
+</html>
